@@ -1,0 +1,12 @@
+<div class="contador-filho">
+  <h4>Contador Filho</h4>
+  <div class="valor-display">
+    <span class="valor">{{ contador }}</span>
+  </div>
+  <div class="botoes-contador">
+    <button (click)="decrementar()" class="btn-decrementar">-{{ incremento }}</button>
+    <button (click)="resetar()" class="btn-resetar">Resetar</button>
+    <button (click)="incrementar()" class="btn-incrementar">+{{ incremento }}</button>
+  </div>
+  <p class="info">Valor inicial: {{ valorInicial }} | Incremento: {{ incremento }}</p>
+</div>

@@ -1,0 +1,124 @@
+{
+  "posts": [
+    {
+      "id": "1",
+      "titulo": "Red Bull Racing",
+      "imagem": "https://www.formula1.com/content/dam/fom-website/teams/2024/red-bull-racing.png.transform/4col/image.png",
+      "tipo": "equipe",
+      "produtor": "Red Bull",
+      "genero": "Áustria",
+      "ano": 2005,
+      "duracao": "117 vitórias",
+      "nota": 1,
+      "descricao": "Equipe austríaca dominante na Fórmula 1, conquistando múltiplos títulos mundiais com Max Verstappen. Conhecida por sua estratégia agressiva e inovação técnica."
+    },
+    {
+      "id": "2",
+      "titulo": "Mercedes",
+      "tipo": "equipe",
+      "imagem": "https://www.formula1.com/content/dam/fom-website/teams/2024/mercedes.png.transform/4col/image.png",
+      "produtor": "Mercedes-AMG",
+      "genero": "Alemanha",
+      "ano": 2010,
+      "duracao": "125 vitórias",
+      "nota": 5,
+      "descricao": "Equipe alemã com histórico de sucesso e múltiplos campeonatos de construtores. Dominou a era híbrida com Lewis Hamilton e Nico Rosberg."
+    },
+    {
+      "id": "3",
+      "titulo": "Ferrari",
+      "tipo": "equipe",
+      "imagem": "https://www.formula1.com/content/dam/fom-website/teams/2024/ferrari.png.transform/4col/image.png",
+      "produtor": "Ferrari",
+      "genero": "Itália",
+      "ano": 1950,
+      "duracao": "244 vitórias",
+      "nota": 5,
+      "descricao": "A equipe mais icônica da Fórmula 1, com tradição e paixão italiana. A única equipe presente desde a primeira temporada do campeonato mundial."
+    },
+    {
+      "id": "4",
+      "titulo": "McLaren",
+      "tipo": "equipe",
+      "imagem": "https://www.formula1.com/content/dam/fom-website/teams/2024/mclaren.png.transform/4col/image.png",
+      "produtor": "McLaren Racing",
+      "genero": "Reino Unido",
+      "ano": 1966,
+      "duracao": "183 vitórias",
+      "nota": 4,
+      "descricao": "Equipe britânica com rica história e múltiplas vitórias no campeonato mundial. Lar de grandes pilotos como Ayrton Senna, Alain Prost e Lewis Hamilton."
+    },
+    {
+      "id": "5",
+      "titulo": "Aston Martin",
+      "tipo": "equipe",
+      "imagem": "https://www.formula1.com/content/dam/fom-website/teams/2024/aston-martin.png.transform/4col/image.png",
+      "produtor": "Aston Martin",
+      "genero": "Reino Unido",
+      "ano": 2021,
+      "duracao": "1 vitória",
+      "nota": 3,
+      "descricao": "Equipe britânica de luxo que retornou à F1 com ambições de vitória. Conta com Fernando Alonso e Lance Stroll como pilotos principais."
+    },
+    {
+      "id": "6",
+      "titulo": "Alpine",
+      "tipo": "equipe",
+      "imagem": "https://www.formula1.com/content/dam/fom-website/teams/2024/alpine.png.transform/4col/image.png",
+      "produtor": "Alpine",
+      "genero": "França",
+      "ano": 2021,
+      "duracao": "21 vitórias",
+      "nota": 3,
+      "descricao": "Equipe francesa focada em desenvolvimento e tecnologia de ponta. Herdeira da tradição da Renault na Fórmula 1."
+    },
+    {
+      "id": "7",
+      "titulo": "Max Verstappen",
+      "tipo": "piloto",
+      "imagem": "https://encrypted-tbn0.gstatic.com/licensed-image?q=tbn:ANd9GcTc50Zt_Z4EV-u8-RYD9Yk72vP532zHKeV-NJ_05qPq4lkhYzjqyxoPAJq3xyiWuvQk2AftnQz39uUr8qxggQLzeT6mz2fN_ZuNVkQ7-MrPzxZs8XZWKrSw2lNh9aCrwtIqE7B6Y1LHerM&s=19",
+      "produtor": "Red Bull Racing",
+      "genero": "Holanda",
+      "ano": 1997,
+      "duracao": "60 vitórias",
+      "nota": 5,
+      "descricao": "Tricampeão mundial da Fórmula 1 (2021, 2022, 2023). Piloto mais jovem a competir na F1 e um dos maiores talentos da história do esporte."
+    },
+    {
+      "id": "8",
+      "titulo": "teste",
+      "imagem": "dasda",
+      "tipo": "piloto",
+      "produtor": "te",
+      "genero": "1",
+      "ano": 2000,
+      "duracao": "2",
+      "nota": 5,
+      "descricao": "teste"
+    },
+    {
+      "id": "9",
+      "titulo": "a",
+      "imagem": "a",
+      "tipo": "piloto",
+      "produtor": "a",
+      "genero": "a",
+      "ano": 2000,
+      "duracao": "1",
+      "nota": 5,
+      "descricao": "teste"
+    },
+    {
+      "id": "10",
+      "titulo": "Paulo Luz",
+      "imagem": "teste",
+      "tipo": "piloto",
+      "produtor": "Red Bull",
+      "genero": "Brasileiro",
+      "ano": 1995,
+      "duracao": "10",
+      "nota": 5,
+      "descricao": "Mentor do Angular e da vida"
+    }
+  ]
+}

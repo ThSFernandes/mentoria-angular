@@ -1,0 +1,32 @@
+<app-angular-logo></app-angular-logo>
+
+<section class="posts-section">
+
+  <div class="header-row">
+    <h2>Formula 1 - Monitoria</h2>
+    <button class="btn-novo-post" (click)="abrirModal()">+ Novo Post</button>
+  </div>
+
+  <div class="filtro-wrapper">
+    <app-filtro-posts (filtrosAplicados)="aplicarFiltros($event)"></app-filtro-posts>
+  </div>
+
+  <div class="posts-grid">
+    <app-post
+      *ngFor="let equipe of equipesFiltradas"
+      [post]="equipe"
+    ></app-post>
+  </div>
+
+  <div *ngIf="equipesFiltradas.length === 0 && equipes.length > 0" class="sem-resultados">
+    <p>Nenhum post encontrado com os filtros aplicados.</p>
+  </div>
+
+  <app-novo-post
+    *ngIf="mostrarModal"
+    (fechar)="fecharModal()"
+    (postAdicionado)="atualizarLista($event)"
+  >
+  </app-novo-post>
+
+</section>

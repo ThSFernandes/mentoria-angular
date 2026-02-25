@@ -1,0 +1,42 @@
+############################
+# Ignorar artefatos gerais
+############################
+
+# IDEs / editor
+.idea/
+.vscode/
+
+# Arquivos de sistema
+.DS_Store
+Thumbs.db
+
+############################
+# Backend (Spring / Java)
+############################
+
+backend/target/
+backend/HELP.md
+
+############################
+# Frontend (Angular / Node / Python venv)
+############################
+
+front/node_modules/
+front/dist/
+front/.angular/
+front/coverage/
+
+# Virtualenv de Python dentro de front
+front/venv/
+front/.venv/
+
+# Cache/bytecode Python
+front/**/__pycache__/
+front/**/*.pyc
+
+############################
+# Logs
+############################
+
+*.log
+

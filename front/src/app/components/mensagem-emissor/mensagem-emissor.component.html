@@ -1,0 +1,52 @@
+<div class="mensagem-emissor">
+  <h3>Enviar Mensagem (Emissor)</h3>
+  <p class="descricao">
+    Este componente envia mensagens através do <code>ComunicacaoService</code>
+    usando <code>BehaviorSubject</code>. As mensagens são recebidas por qualquer
+    componente que se inscreva no serviço.
+  </p>
+
+  <div class="formulario-mensagem">
+    <div class="campo-grupo">
+      <label for="tipoMensagem">Tipo de Mensagem:</label>
+      <select id="tipoMensagem" [(ngModel)]="tipoMensagem">
+        <option value="info">Info</option>
+        <option value="sucesso">Sucesso</option>
+        <option value="erro">Erro</option>
+        <option value="aviso">Aviso</option>
+      </select>
+    </div>
+
+    <div class="campo-grupo">
+      <label for="novaMensagem">Mensagem:</label>
+      <textarea 
+        id="novaMensagem"
+        [(ngModel)]="novaMensagem" 
+        placeholder="Digite sua mensagem..."
+        rows="3"
+      ></textarea>
+    </div>
+
+    <button (click)="enviarMensagem()" class="btn-enviar">
+      Enviar Mensagem
+    </button>
+  </div>
+
+  <div class="mensagens-rapidas">
+    <h4>Mensagens Rápidas:</h4>
+    <div class="botoes-rapidos">
+      <button (click)="enviarMensagemRapida('info')" class="btn-info">
+        Info
+      </button>
+      <button (click)="enviarMensagemRapida('sucesso')" class="btn-sucesso">
+        Sucesso
+      </button>
+      <button (click)="enviarMensagemRapida('erro')" class="btn-erro">
+        Erro
+      </button>
+      <button (click)="enviarMensagemRapida('aviso')" class="btn-aviso">
+        Aviso
+      </button>
+    </div>
+  </div>
+</div>

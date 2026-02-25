@@ -1,0 +1,50 @@
+<div class="exemplos-container">
+  <div class="header-exemplos">
+    <h1>Exemplos de Comunicação entre Componentes</h1>
+    <p class="descricao-geral">
+      Esta página demonstra diferentes formas de comunicação entre componentes no Angular.
+    </p>
+  </div>
+
+  <div class="secao-exemplo">
+    <h2>1. Comunicação Pai-Filho</h2>
+    <p class="explicacao">
+      Demonstra como um componente pai se comunica com um componente filho usando
+      <code>&#64;Input()</code> para passar dados do pai para o filho e <code>&#64;Output()</code>
+      com <code>EventEmitter</code> para enviar eventos do filho para o pai.
+      Também mostra o uso de <code>&#64;ViewChild()</code> para acessar o componente filho diretamente.
+    </p>
+    <app-contador-pai></app-contador-pai>
+  </div>
+
+  <div class="secao-exemplo">
+    <h2>2. Comunicação entre Componentes (BehaviorSubject)</h2>
+    <p class="explicacao">
+      Demonstra como componentes sem relação hierárquica podem se comunicar usando
+      um serviço compartilhado com <code>BehaviorSubject</code>. O componente Emissor
+      envia mensagens através do serviço, e o componente Receptor recebe essas mensagens
+      automaticamente através de uma inscrição no Observable.
+    </p>
+    
+    <div class="componentes-comunicacao">
+      <div class="componente-emissor">
+        <app-mensagem-emissor></app-mensagem-emissor>
+      </div>
+      <div class="componente-receptor">
+        <app-mensagem-receptor></app-mensagem-receptor>
+      </div>
+    </div>
+  </div>
+
+  <div class="info-adicional">
+    <h3>Conceitos Demonstrados:</h3>
+    <ul>
+      <li><strong>&#64;Input():</strong> Propriedade que permite receber dados do componente pai</li>
+      <li><strong>&#64;Output():</strong> Propriedade que permite emitir eventos para o componente pai</li>
+      <li><strong>&#64;ViewChild():</strong> Decorator que permite acessar um componente filho diretamente</li>
+      <li><strong>BehaviorSubject:</strong> Tipo de Observable que mantém o último valor e permite múltiplas inscrições</li>
+      <li><strong>EventEmitter:</strong> Classe usada para emitir eventos customizados</li>
+      <li><strong>Observable:</strong> Padrão de programação reativa usado no Angular</li>
+    </ul>
+  </div>
+</div>

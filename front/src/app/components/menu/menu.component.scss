@@ -1,0 +1,194 @@
+.menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: white;
+  height: 80px;
+  padding: 0 40px;
+  z-index: 1000;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+  position: sticky;
+  top: 0;
+  border-bottom: 3px solid var(--f1-red);
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 800;
+  font-family: 'Racing Sans One', cursive;
+  background: linear-gradient(135deg, #ffffff 0%, #E10600 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-block;
+  position: relative;
+  text-decoration: none;
+  user-select: none;
+}
+
+.logo::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #E10600, #ffffff, #E10600);
+  transition: width 0.3s ease;
+  border-radius: 2px;
+}
+
+.logo:hover {
+  transform: scale(1.08);
+  background: linear-gradient(135deg, #E10600 0%, #ffffff 50%, #E10600 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 1.5s ease infinite;
+}
+
+.logo:hover::after {
+  width: 100%;
+}
+
+.logo:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.menu-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover {
+  background: rgba(225, 6, 0, 0.2);
+  color: #ffffff;
+}
+
+.menu-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.user-info {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.profile-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(225, 6, 0, 0.1);
+  color: #ffffff;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  border: 2px solid rgba(225, 6, 0, 0.3);
+}
+
+.profile-icon:hover {
+  background: rgba(225, 6, 0, 0.3);
+  transform: scale(1.1);
+  border-color: #E10600;
+  box-shadow: 0 4px 12px rgba(225, 6, 0, 0.4);
+}
+
+.profile-icon .icon {
+  font-size: 1.3rem;
+  display: block;
+}
+
+.username {
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.btn-login,
+.btn-logout {
+  background: linear-gradient(135deg, #E10600 0%, #8B0000 100%);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-login:hover,
+.btn-logout:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(225, 6, 0, 0.4);
+}
+
+.btn-login:active,
+.btn-logout:active {
+  transform: translateY(0);
+}
+
+.btn-logout {
+  background: linear-gradient(135deg, #6b7280 0%, #4b5563 100%);
+}
+
+.btn-logout:hover {
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+}
+
+@media (max-width: 600px) {
+  .menu {
+    padding: 0 20px;
+  }
+
+  .username {
+    display: none;
+  }
+
+  .btn-login,
+  .btn-logout {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+}

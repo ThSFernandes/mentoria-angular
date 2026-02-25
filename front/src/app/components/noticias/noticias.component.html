@@ -1,0 +1,86 @@
+<div class="landing-page">
+  <section class="hero-section">
+    <div class="hero-content">
+      <h1 class="hero-title">🏎️ Formula 1</h1>
+      <h2 class="hero-subtitle">Explore o Mundo da Velocidade</h2>
+      <p class="hero-description">
+        Descubra equipes, pilotos e todas as informações sobre a Fórmula 1.
+        Acompanhe estatísticas, vitórias e muito mais em um só lugar.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/login" class="btn-primary">Começar Agora</a>
+        <a routerLink="/home" class="btn-secondary" *ngIf="isAuthenticated">Ver Equipes</a>
+      </div>
+    </div>
+    <div class="hero-image">
+      <div class="hero-card">
+        <div class="card-content">
+          <span class="card-label">Campeão 2025</span>
+          <h3>Lando Norris</h3>
+          <p>McLaren</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="features-section">
+    <div class="container">
+      <h2 class="section-title">O que você encontra aqui</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🏎️</div>
+          <h3>Equipes</h3>
+          <p>Conheça todas as equipes do grid, seus fabricantes, nacionalidades e históricos de vitórias.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👤</div>
+          <h3>Pilotos</h3>
+          <p>Informações detalhadas sobre os pilotos, suas equipes e conquistas na Fórmula 1.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">⭐</div>
+          <h3>Avaliações</h3>
+          <p>Avalie equipes e pilotos, deixe comentários e compartilhe sua opinião com outros fãs.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <h3>Estatísticas</h3>
+          <p>Acompanhe números, vitórias, pontos e todas as estatísticas importantes da F1.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats-section">
+    <div class="container">
+      <div class="stats-grid">
+        <div class="stat-item">
+          <div class="stat-number">10</div>
+          <div class="stat-label">Equipes</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">20</div>
+          <div class="stat-label">Pilotos</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">24</div>
+          <div class="stat-label">Corridas</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number">1000+</div>
+          <div class="stat-label">Fãs</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <div class="cta-card">
+        <h2>Pronto para começar?</h2>
+        <p>Faça login e tenha acesso completo a todas as informações sobre equipes e pilotos da Fórmula 1.</p>
+        <a routerLink="/login" class="btn-cta">Fazer Login</a>
+      </div>
+    </div>
+  </section>
+</div>

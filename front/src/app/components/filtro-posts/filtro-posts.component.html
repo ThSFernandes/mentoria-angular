@@ -1,0 +1,65 @@
+<div class="filtro-container">
+  <div class="filtro-header">
+    <h3>Filtros</h3>
+    <button class="btn-limpar" (click)="limparFiltros()">
+      <span>Limpar</span>
+    </button>
+  </div>
+  
+  <div class="filtro-grid">
+    <div class="filtro-item filtro-busca">
+      <label for="buscaTexto">Buscar</label>
+      <input 
+        id="buscaTexto"
+        type="text" 
+        [(ngModel)]="buscaTexto" 
+        placeholder="Digite o título..."
+        (input)="aplicarFiltros()"
+      />
+    </div>
+
+    <div class="filtro-item">
+      <label for="tipoFiltro">Tipo</label>
+      <select id="tipoFiltro" [(ngModel)]="tipoFiltro" (change)="aplicarFiltros()">
+        <option value="todos">Todos</option>
+        <option value="piloto">Piloto</option>
+        <option value="equipe">Equipe</option>
+      </select>
+    </div>
+
+    <div class="filtro-item filtro-nota">
+      <label for="notaMinima">Nota mínima: <span class="valor-nota">{{ notaMinima }}</span></label>
+      <input 
+        id="notaMinima"
+        type="range" 
+        min="0" 
+        max="5" 
+        step="0.5"
+        [(ngModel)]="notaMinima" 
+        (input)="aplicarFiltros()"
+      />
+    </div>
+
+    <div class="filtro-item filtro-ano">
+      <label for="anoMinimo">Ano mín.</label>
+      <input 
+        id="anoMinimo"
+        type="number" 
+        [(ngModel)]="anoMinimo" 
+        placeholder="1950"
+        (input)="aplicarFiltros()"
+      />
+    </div>
+
+    <div class="filtro-item filtro-ano">
+      <label for="anoMaximo">Ano máx.</label>
+      <input 
+        id="anoMaximo"
+        type="number" 
+        [(ngModel)]="anoMaximo" 
+        placeholder="2024"
+        (input)="aplicarFiltros()"
+      />
+    </div>
+  </div>
+</div>

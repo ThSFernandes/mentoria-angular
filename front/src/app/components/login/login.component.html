@@ -1,0 +1,72 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-header">
+      <h1>🏎️ Formula 1</h1>
+      <h2>Login</h2>
+      <p class="subtitle">Entre para acessar o sistema</p>
+    </div>
+
+    <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login-form">
+      <div class="form-group">
+        <label for="username">Usuário</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Digite seu usuário"
+          [class.input-error]="usernameInvalid"
+          autocomplete="username"
+        />
+        <small *ngIf="usernameInvalid && usernameControl?.errors?.['required']" class="error-message">
+          Usuário é obrigatório.
+        </small>
+        <small *ngIf="usernameInvalid && usernameControl?.errors?.['minlength']" class="error-message">
+          Usuário deve ter pelo menos 3 caracteres.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Digite sua senha"
+          [class.input-error]="passwordInvalid"
+          autocomplete="current-password"
+        />
+        <small *ngIf="passwordInvalid && passwordControl?.errors?.['required']" class="error-message">
+          Senha é obrigatória.
+        </small>
+        <small *ngIf="passwordInvalid && passwordControl?.errors?.['minlength']" class="error-message">
+          Senha deve ter pelo menos 6 caracteres.
+        </small>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-alert">
+        {{ errorMessage }}
+      </div>
+
+      <button type="submit" class="btn-login" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Entrar</span>
+        <span *ngIf="isLoading" class="loading">
+          <span class="spinner"></span>
+          Entrando...
+        </span>
+      </button>
+    </form>
+
+    <div class="login-footer">
+      <p>
+        Não tem uma conta?
+        <a routerLink="/register" class="register-link">Registre-se aqui</a>
+      </p>
+      <p class="demo-info">
+        <strong>Credenciais de demonstração:</strong><br>
+        Usuário: <code>admin</code> / Senha: <code>admin123</code><br>
+        ou<br>
+        Usuário: <code>user</code> / Senha: <code>user123</code>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,89 @@
+<div class="modal-overlay">
+  <div class="modal">
+    <!-- TELA DE SELEÇÃO DE TIPO -->
+    <div *ngIf="!mostrarFormulario" class="tipo-selecao">
+      <h2>Novo Post</h2>
+      <p class="subtitulo">Selecione o tipo de post que deseja criar:</p>
+
+      <div class="tipo-opcoes">
+        <button class="tipo-card" (click)="selecionarTipo('equipe')">
+          <div class="tipo-icon">🏎️</div>
+          <div class="tipo-titulo">Equipe</div>
+          <div class="tipo-descricao">Adicionar uma equipe de Fórmula 1</div>
+        </button>
+
+        <button class="tipo-card" (click)="selecionarTipo('piloto')">
+          <div class="tipo-icon">👤</div>
+          <div class="tipo-titulo">Piloto</div>
+          <div class="tipo-descricao">Adicionar um piloto de Fórmula 1</div>
+        </button>
+      </div>
+
+      <div class="actions">
+        <button class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+      </div>
+    </div>
+
+    <div *ngIf="mostrarFormulario" class="formulario-container">
+      <div class="form-header">
+        <button class="btn-voltar" (click)="voltarSelecao()">← Voltar</button>
+        <h2>Novo {{ tipoSelecionado === 'piloto' ? 'Piloto' : 'Equipe' }}</h2>
+      </div>
+
+      <label>{{ tipoSelecionado === 'piloto' ? 'Nome do Piloto' : 'Nome da Equipe' }}</label>
+      <input [(ngModel)]="novoPost.titulo"
+             [class.erro]="errors.titulo"
+             [placeholder]="tipoSelecionado === 'piloto' ? 'Ex: Max Verstappen' : 'Ex: Red Bull Racing'" />
+      <small *ngIf="errors.titulo" class="msg-erro">Título é obrigatório.</small>
+
+      <label>URL da Imagem</label>
+      <input [(ngModel)]="novoPost.imagem"
+             [class.erro]="errors.imagem"
+             placeholder="Cole a URL da imagem" />
+      <small *ngIf="errors.imagem" class="msg-erro">A imagem é obrigatória.</small>
+
+      <label>{{ tipoSelecionado === 'piloto' ? 'equipe' : 'fabricante'}}</label>
+      <input [(ngModel)]="novoPost.produtor"
+             [placeholder]="tipoSelecionado === 'piloto' ? 'Ex: Red Bull Racing' : 'Ex: Red Bull, Mercedes, Ferrari...'" />
+
+      <label>Nacionalidade</label>
+      <input [(ngModel)]="novoPost.genero"
+             placeholder="Ex: Holanda, Áustria, Alemanha, Itália..." />
+
+      <label>{{ tipoSelecionado === 'piloto' ? 'Ano de Nascimento' : 'Ano de Fundação' }}</label>
+      <input type="number"
+             [(ngModel)]="novoPost.ano"
+             [class.erro]="errors.ano"
+             [placeholder]="tipoSelecionado === 'piloto' ? 'Ex: 1997' : 'Ex: 2005'" />
+      <small *ngIf="errors.ano" class="msg-erro">
+        {{ tipoSelecionado === 'piloto'
+          ? 'Informe um ano válido (piloto deve ter pelo menos 16 anos).'
+          : 'Informe um ano válido (entre 1900 e o ano atual).' }}
+      </small>
+
+      <label>Vitórias</label>
+      <input [(ngModel)]="novoPost.duracao"
+             placeholder="Ex: 60 vitórias" />
+
+      <label>Avaliação (1 a 5)</label>
+      <input type="number"
+             [(ngModel)]="novoPost.nota"
+             [class.erro]="errors.nota"
+             placeholder="Ex: 5"
+             min="1"
+             max="5" />
+      <small *ngIf="errors.nota" class="msg-erro">Avaliação deve ser entre 1 e 5.</small>
+
+      <label>Descrição</label>
+      <textarea [(ngModel)]="novoPost.descricao"
+                [placeholder]="tipoSelecionado === 'piloto'
+                  ? 'Descreva o piloto, seus títulos e conquistas...'
+                  : 'Descreva a equipe, sua história e conquistas...'"></textarea>
+
+      <div class="actions">
+        <button class="btn-salvar" (click)="salvar()">Salvar</button>
+        <button class="btn-cancelar" (click)="cancelar()">Cancelar</button>
+      </div>
+    </div>
+  </div>
+</div>

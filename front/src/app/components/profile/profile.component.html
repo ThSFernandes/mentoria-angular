@@ -1,0 +1,136 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <div class="profile-header">
+      <div class="profile-avatar">
+        <span class="avatar-icon">👤</span>
+      </div>
+      <h1 class="profile-title">Perfil do Usuário</h1>
+    </div>
+
+    <div class="profile-content" *ngIf="usuarioAtual">
+      <div class="alert alert-success" *ngIf="mensagemSucesso">
+        <span>{{ mensagemSucesso }}</span>
+      </div>
+      <div class="alert alert-error" *ngIf="mensagemErro">
+        <span>{{ mensagemErro }}</span>
+      </div>
+
+      <div *ngIf="!estaEditando">
+        <div class="info-section">
+          <div class="info-item">
+            <label class="info-label">Nome de Usuário:</label>
+            <p class="info-value">{{ usuarioAtual.username }}</p>
+          </div>
+
+          <div class="info-item">
+            <label class="info-label">Email:</label>
+            <p class="info-value">{{ usuarioAtual.email }}</p>
+          </div>
+
+          <div class="info-item">
+            <label class="info-label">Data de Nascimento:</label>
+            <p class="info-value">{{ usuarioAtual.dataNascimento | dateFormat }}</p>
+          </div>
+
+          <div class="info-item">
+            <label class="info-label">CPF:</label>
+            <p class="info-value">{{ usuarioAtual.cpf | cpfFormat }}</p>
+          </div>
+
+          <div class="info-item">
+            <label class="info-label">Endereço:</label>
+            <p class="info-value">{{ usuarioAtual.endereco || 'Não informado' }}</p>
+          </div>
+
+          <div class="info-item">
+            <label class="info-label">Permissões:</label>
+            <p class="info-value">{{ obterExibicaoPermissoes() }}</p>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button class="btn-edit" (click)="alternarEdicao()">
+            Editar Perfil
+          </button>
+          <button class="btn-back" routerLink="/home">
+            Voltar
+          </button>
+        </div>
+      </div>
+
+      <form *ngIf="estaEditando" [formGroup]="formularioPerfil" (ngSubmit)="aoEnviar()">
+        <div class="form-section">
+          <div class="form-group">
+            <label class="form-label">Nome de Usuário:</label>
+            <input type="text" formControlName="username" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email:</label>
+            <input type="email" formControlName="email" class="form-input">
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Data de Nascimento: <span class="required">*</span></label>
+            <input
+              type="text"
+              formControlName="dataNascimento"
+              class="form-input"
+              placeholder="DD/MM/AAAA"
+              appDateFormat
+              maxlength="10">
+            <span class="error-message" *ngIf="obterErroCampo('dataNascimento')">
+              {{ obterErroCampo('dataNascimento') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">CPF: <span class="required">*</span></label>
+            <input
+              type="text"
+              formControlName="cpf"
+              class="form-input"
+              placeholder="000.000.000-00"
+              appCpfFormat
+              maxlength="14">
+            <span class="error-message" *ngIf="obterErroCampo('cpf')">
+              {{ obterErroCampo('cpf') }}
+            </span>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Endereço: <span class="required">*</span></label>
+            <textarea
+              formControlName="endereco"
+              class="form-textarea"
+              rows="3"
+              placeholder="Digite seu endereço completo"></textarea>
+            <span class="error-message" *ngIf="obterErroCampo('endereco')">
+              {{ obterErroCampo('endereco') }}
+            </span>
+          </div>
+
+          <div class="info-item">
+            <label class="info-label">Permissões:</label>
+            <p class="info-value">{{ obterExibicaoPermissoes() }}</p>
+          </div>
+        </div>
+
+        <div class="profile-actions">
+          <button type="submit" class="btn-save" [disabled]="estaCarregando || formularioPerfil.invalid">
+            <span *ngIf="!estaCarregando">Salvar</span>
+            <span *ngIf="estaCarregando">Salvando...</span>
+          </button>
+          <button type="button" class="btn-cancel" (click)="alternarEdicao()" [disabled]="estaCarregando">
+            Cancelar
+          </button>
+        </div>
+      </form>
+    </div>
+
+    <div class="profile-error" *ngIf="!usuarioAtual">
+      <p>Erro ao carregar informações do usuário.</p>
+      <button class="btn-back" routerLink="/home">Voltar</button>
+    </div>
+  </div>
+</div>

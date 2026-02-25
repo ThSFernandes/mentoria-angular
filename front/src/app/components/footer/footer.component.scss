@@ -1,0 +1,25 @@
+.footer {
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 0.9rem;
+  font-weight: 500;
+  position: relative;
+  bottom: 0;
+  width: 100%;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.3);
+  border-top: 3px solid var(--f1-red);
+  margin-top: 60px;
+}
+
+.footer p {
+  margin: 0;
+  letter-spacing: 0.5px;
+  opacity: 0.9;
+}
+
+.footer p:hover {
+  opacity: 1;
+  transition: opacity 0.2s ease;
+}

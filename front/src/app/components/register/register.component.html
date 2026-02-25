@@ -1,0 +1,110 @@
+<div class="register-container">
+  <div class="register-card">
+    <div class="register-header">
+      <h1>🏎️ Formula 1</h1>
+      <h2>Registro</h2>
+      <p class="subtitle">Crie sua conta para acessar o sistema</p>
+    </div>
+
+    <form [formGroup]="registerForm" (ngSubmit)="onSubmit()" class="register-form">
+      <div class="form-group">
+        <label for="username">Usuário</label>
+        <input
+          id="username"
+          type="text"
+          formControlName="username"
+          placeholder="Digite seu usuário"
+          [class.input-error]="usernameInvalid"
+          autocomplete="username"
+        />
+        <small *ngIf="usernameInvalid && usernameControl?.errors?.['required']" class="error-message">
+          Usuário é obrigatório.
+        </small>
+        <small *ngIf="usernameInvalid && usernameControl?.errors?.['minlength']" class="error-message">
+          Usuário deve ter pelo menos 3 caracteres.
+        </small>
+        <small *ngIf="usernameInvalid && usernameControl?.errors?.['maxlength']" class="error-message">
+          Usuário deve ter no máximo 50 caracteres.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="Digite seu email"
+          [class.input-error]="emailInvalid"
+          autocomplete="email"
+        />
+        <small *ngIf="emailInvalid && emailControl?.errors?.['required']" class="error-message">
+          Email é obrigatório.
+        </small>
+        <small *ngIf="emailInvalid && emailControl?.errors?.['email']" class="error-message">
+          Email deve ser válido.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="password">Senha</label>
+        <input
+          id="password"
+          type="password"
+          formControlName="password"
+          placeholder="Digite sua senha"
+          [class.input-error]="passwordInvalid"
+          autocomplete="new-password"
+        />
+        <small *ngIf="passwordInvalid && passwordControl?.errors?.['required']" class="error-message">
+          Senha é obrigatória.
+        </small>
+        <small *ngIf="passwordInvalid && passwordControl?.errors?.['minlength']" class="error-message">
+          Senha deve ter pelo menos 6 caracteres.
+        </small>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirmar Senha</label>
+        <input
+          id="confirmPassword"
+          type="password"
+          formControlName="confirmPassword"
+          placeholder="Confirme sua senha"
+          [class.input-error]="confirmPasswordInvalid"
+          autocomplete="new-password"
+        />
+        <small *ngIf="confirmPasswordInvalid && confirmPasswordControl?.errors?.['required']" class="error-message">
+          Confirmação de senha é obrigatória.
+        </small>
+        <small *ngIf="confirmPasswordInvalid && confirmPasswordControl?.errors?.['passwordMismatch']" class="error-message">
+          As senhas não coincidem.
+        </small>
+      </div>
+
+      <div *ngIf="errorMessage" class="error-alert">
+        {{ errorMessage }}
+      </div>
+
+      <div *ngIf="successMessage" class="success-alert">
+        {{ successMessage }}
+      </div>
+
+      <button type="submit" class="btn-register" [disabled]="isLoading">
+        <span *ngIf="!isLoading">Registrar</span>
+        <span *ngIf="isLoading" class="loading">
+          <span class="spinner"></span>
+          Registrando...
+        </span>
+      </button>
+    </form>
+
+    <div class="register-footer">
+      <p>
+        Já tem uma conta?
+        <a routerLink="/login" class="login-link">Faça login aqui</a>
+      </p>
+    </div>
+  </div>
+</div>
+

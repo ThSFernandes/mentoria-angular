@@ -1,0 +1,46 @@
+<div class="estatisticas-container" *ngIf="post">
+  <div class="estatistica-item">
+    <span class="estatistica-label">Tipo:</span>
+    <span class="estatistica-valor">
+      <span class="icone">{{ getIconeTipo(estatisticas.tipo) }}</span>
+      {{ estatisticas.tipo | titlecase }}
+    </span>
+  </div>
+
+  <div class="estatistica-item" *ngIf="estatisticas.nota > 0">
+    <span class="estatistica-label">Nota:</span>
+    <span class="estatistica-valor" [style.color]="getCorNota(estatisticas.nota)">
+      {{ estatisticas.nota }}/5
+      <span class="estrelas">⭐</span>
+    </span>
+  </div>
+
+  <div class="estatistica-item" *ngIf="estatisticas.ano">
+    <span class="estatistica-label">{{ getLabelAno() }}:</span>
+    <span class="estatistica-valor">{{ estatisticas.ano }}</span>
+  </div>
+
+  <div class="estatistica-item" *ngIf="estatisticas.produtor">
+    <span class="estatistica-label">{{ getLabelProdutor() }}:</span>
+    <span class="estatistica-valor">
+      <span class="icone">🏎️</span>
+      {{ estatisticas.produtor }}
+    </span>
+  </div>
+
+  <div class="estatistica-item" *ngIf="estatisticas.nacionalidade">
+    <span class="estatistica-label">Nacionalidade:</span>
+    <span class="estatistica-valor">
+      <span class="icone">🌍</span>
+      {{ estatisticas.nacionalidade }}
+    </span>
+  </div>
+
+  <div class="estatistica-item" *ngIf="estatisticas.vitorias">
+    <span class="estatistica-label">Vitórias:</span>
+    <span class="estatistica-valor">
+      <span class="icone">🏆</span>
+      {{ estatisticas.vitorias }}
+    </span>
+  </div>
+</div>

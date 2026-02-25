@@ -1,0 +1,93 @@
+<div class="post-detail" *ngIf="post; else carregando">
+  <div class="header-actions">
+    <button class="btn-editar" (click)="abrirModalEdicao()">
+      ✏️ Editar Post
+    </button>
+  </div>
+
+  <img class="cover" [src]="post.imagem" [alt]="post.titulo" />
+
+  <h1 class="title">{{ post.titulo }}</h1>
+
+  <div class="stars">
+    <span
+      *ngFor="let star of [1, 2, 3, 4, 5]"
+      (click)="setAvaliacao(star)"
+      [class.filled]="star <= avaliacao"
+    >
+      ★
+    </span>
+  </div>
+
+  <div class="rating-value" *ngIf="avaliacao > 0">
+    Avaliação: {{ avaliacao }}/5 ⭐
+  </div>
+
+  <div class="specs-card">
+    <div class="spec-row">
+      <span class="spec-label">{{ post.tipo === 'piloto' ? 'Equipe:' : 'Fabricante:' }}</span>
+      <span class="spec-value">{{ post.produtor }}</span>
+    </div>
+
+    <div class="spec-row">
+      <span class="spec-label">Nacionalidade:</span>
+      <span class="spec-value">{{ post.genero }}</span>
+    </div>
+
+    <div class="spec-row">
+      <span class="spec-label">{{ post.tipo === 'piloto' ? 'Ano de Nascimento:' : 'Ano de Fundação:' }}</span>
+      <span class="spec-value">{{ post.ano }}</span>
+    </div>
+
+    <div class="spec-row">
+      <span class="spec-label">Vitórias:</span>
+      <span class="spec-value">{{ post.duracao }}</span>
+    </div>
+
+    <div class="spec-row">
+      <span class="spec-label">Avaliação:</span>
+      <span class="spec-value">{{ post.nota }}/5 ⭐</span>
+    </div>
+  </div>
+
+  <p class="description">{{ post.descricao }}</p>
+
+  <hr />
+
+  <div class="comments-container">
+    <h3>Comentários</h3>
+
+    <div *ngIf="comentarios.length === 0" class="empty">
+      Seja o primeiro a comentar!
+    </div>
+
+    <div class="comment" *ngFor="let c of comentarios">
+      <strong>{{ c.autor }}</strong>
+      <p>{{ c.texto }}</p>
+    </div>
+    <form [formGroup]="comentarioForm" (ngSubmit)="addComentario()" class="comment-form">
+      <input
+        formControlName="texto"
+        placeholder="Escreva um comentário..."
+        [class.input-invalido]="campoInvalido"
+      />
+      <small *ngIf="campoInvalido" class="msg-erro">
+        Por favor, escreva um comentário antes de enviar.
+      </small>
+      <button type="submit">Enviar</button>
+    </form>
+  </div>
+
+  <a routerLink="/" class="voltar">⬅️ Voltar</a>
+</div>
+
+<app-editar-post
+  *ngIf="mostrarModalEdicao && post"
+  [post]="post"
+  (fechar)="fecharModalEdicao()"
+  (postAtualizado)="onPostAtualizado($event)">
+</app-editar-post>
+
+<ng-template #carregando>
+  <p>Carregando post...</p>
+</ng-template>

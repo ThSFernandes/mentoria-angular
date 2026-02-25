@@ -1,0 +1,48 @@
+<div class="mensagem-receptor">
+  <h3>Receber Mensagens (Receptor)</h3>
+  <p class="descricao">
+    Este componente recebe mensagens do <code>ComunicacaoService</code> através
+    de uma inscrição no <code>BehaviorSubject</code>. Ele atualiza automaticamente
+    quando novas mensagens são enviadas por qualquer componente.
+  </p>
+
+  <div class="controles-receptor">
+    <button (click)="limparTodas()" class="btn-limpar-todas">
+      Limpar Todas as Mensagens
+    </button>
+    <span class="contador">Total: {{ mensagens.length }}</span>
+  </div>
+
+  <div class="lista-mensagens" *ngIf="mensagens.length > 0; else semMensagens">
+    <div 
+      *ngFor="let mensagem of mensagens" 
+      class="mensagem-item"
+      [style.border-left-color]="getCorTipo(mensagem.tipo)"
+    >
+      <div class="mensagem-header">
+        <span class="icone-tipo">{{ getIconeTipo(mensagem.tipo) }}</span>
+        <span class="tipo-mensagem" [style.color]="getCorTipo(mensagem.tipo)">
+          {{ mensagem.tipo.toUpperCase() }}
+        </span>
+        <span class="timestamp">
+          {{ mensagem.timestamp | date:'HH:mm:ss' }}
+        </span>
+        <button 
+          (click)="removerMensagem(mensagem.id)" 
+          class="btn-remover"
+          title="Remover mensagem"
+        >
+          ×
+        </button>
+      </div>
+      <div class="mensagem-texto">{{ mensagem.texto }}</div>
+    </div>
+  </div>
+
+  <ng-template #semMensagens>
+    <div class="sem-mensagens">
+      <p>Nenhuma mensagem recebida ainda.</p>
+      <p class="dica">Use o componente Emissor para enviar mensagens!</p>
+    </div>
+  </ng-template>
+</div>

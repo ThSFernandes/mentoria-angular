@@ -1,0 +1,26 @@
+<div class="post-card" (click)="abrirDetalhes()">
+  <img [src]="imagem" [alt]="titulo" />
+  <h3>{{ titulo }}</h3>
+
+  <app-post-estatisticas 
+    [post]="post" 
+    [mostrarDetalhes]="true"
+    (click)="$event.stopPropagation()">
+  </app-post-estatisticas>
+
+  <div class="comentarios" (click)="$event.stopPropagation()">
+    <div *ngFor="let comentario of comentarios" class="comentario">
+      {{ comentario }}
+    </div>
+
+    <div class="novo-comentario">
+      <input
+        [(ngModel)]="novoComentario"
+        placeholder="comentário..."
+        required
+        [class.input-invalido]="campoInvalido && !novoComentario.trim()"
+      />
+      <button (click)="adicionarComentario()">Enviar</button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,146 @@
+.mensagem-receptor {
+  background: #fff3e0;
+  padding: 20px;
+  border-radius: 8px;
+  border: 2px solid #ff9800;
+  margin-bottom: 20px;
+
+  h3 {
+    margin-top: 0;
+    color: #e65100;
+  }
+
+  .descricao {
+    color: #666;
+    margin-bottom: 20px;
+    font-size: 14px;
+
+    code {
+      background: #f5f5f5;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-family: 'Courier New', monospace;
+      color: #d32f2f;
+    }
+  }
+
+  .controles-receptor {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding: 10px;
+    background: white;
+    border-radius: 4px;
+
+    .btn-limpar-todas {
+      padding: 8px 16px;
+      background-color: #f44336;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: background-color 0.3s;
+
+      &:hover {
+        background-color: #d32f2f;
+      }
+    }
+
+    .contador {
+      font-weight: bold;
+      color: #666;
+    }
+  }
+
+  .lista-mensagens {
+    max-height: 400px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .mensagem-item {
+      background: white;
+      padding: 15px;
+      border-radius: 4px;
+      border-left: 4px solid;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+      animation: slideIn 0.3s ease-out;
+
+      @keyframes slideIn {
+        from {
+          opacity: 0;
+          transform: translateX(-20px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+
+      .mensagem-header {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 8px;
+
+        .icone-tipo {
+          font-size: 18px;
+        }
+
+        .tipo-mensagem {
+          font-weight: bold;
+          font-size: 12px;
+          text-transform: uppercase;
+        }
+
+        .timestamp {
+          flex: 1;
+          font-size: 12px;
+          color: #999;
+          text-align: right;
+        }
+
+        .btn-remover {
+          background: transparent;
+          border: none;
+          color: #999;
+          font-size: 24px;
+          cursor: pointer;
+          padding: 0;
+          width: 24px;
+          height: 24px;
+          line-height: 1;
+          transition: color 0.3s;
+
+          &:hover {
+            color: #f44336;
+          }
+        }
+      }
+
+      .mensagem-texto {
+        color: #333;
+        line-height: 1.5;
+      }
+    }
+  }
+
+  .sem-mensagens {
+    text-align: center;
+    padding: 40px 20px;
+    color: #999;
+
+    p {
+      margin: 10px 0;
+    }
+
+    .dica {
+      font-size: 14px;
+      font-style: italic;
+    }
+  }
+}
+

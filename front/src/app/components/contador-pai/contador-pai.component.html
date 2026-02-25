@@ -1,0 +1,42 @@
+<div class="contador-pai">
+  <h2>Exemplo de Comunicação Pai-Filho</h2>
+  <p class="descricao">
+    Este exemplo demonstra como um componente pai se comunica com um componente filho
+    usando <code>&#64;Input()</code> e <code>&#64;Output()</code>.
+  </p>
+
+  <div class="controles-pai">
+    <div class="controle-grupo">
+      <label>Valor Inicial:</label>
+      <input 
+        type="number" 
+        [(ngModel)]="valorInicial" 
+        (change)="alterarValorInicial()"
+      />
+    </div>
+    <div class="controle-grupo">
+      <label>Incremento:</label>
+      <input 
+        type="number" 
+        [(ngModel)]="incremento" 
+        min="1"
+      />
+    </div>
+  </div>
+
+  <div class="status-pai">
+    <p><strong>Valor atual recebido do filho:</strong> {{ valorAtual }}</p>
+  </div>
+
+  <app-contador-filho 
+    [valorInicial]="valorInicial"
+    [incremento]="incremento"
+    (valorAlterado)="onValorAlterado($event)">
+  </app-contador-filho>
+
+  <div class="acoes-pai">
+    <button (click)="resetarContador()" class="btn-resetar-pai">
+      Resetar via ViewChild
+    </button>
+  </div>
+</div>

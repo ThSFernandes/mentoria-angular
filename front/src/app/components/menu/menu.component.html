@@ -1,0 +1,20 @@
+<nav class="menu">
+  <a routerLink="/" class="logo">🏎️ Formula 1</a>
+  
+  <div class="menu-links">
+    <a *ngIf="isAuthenticated" routerLink="/home" class="nav-link">Equipes</a>
+    <a routerLink="/exemplos" class="nav-link">Exemplos</a>
+  </div>
+  
+  <div class="menu-actions">
+    <app-notificacao-post *ngIf="isAuthenticated"></app-notificacao-post>
+    <div *ngIf="isAuthenticated && usuarioAtual" class="user-info">
+      <a routerLink="/profile" class="profile-icon" title="Ver perfil">
+        <span class="icon">👤</span>
+      </a>
+      <span class="username">{{ usuarioAtual.username }}</span>
+      <button class="btn-logout" (click)="logout()">Sair</button>
+    </div>
+    <a *ngIf="!isAuthenticated" routerLink="/login" class="btn-login">Login</a>
+  </div>
+</nav>

@@ -1,0 +1,96 @@
+.exemplos-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+
+  .header-exemplos {
+    text-align: center;
+    margin-bottom: 40px;
+
+    h1 {
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .descricao-geral {
+      color: #666;
+      font-size: 16px;
+    }
+  }
+
+  .secao-exemplo {
+    margin-bottom: 50px;
+    padding: 30px;
+    background: #f9f9f9;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+    h2 {
+      color: #1976d2;
+      margin-top: 0;
+      margin-bottom: 15px;
+      border-bottom: 2px solid #1976d2;
+      padding-bottom: 10px;
+    }
+
+    .explicacao {
+      color: #555;
+      line-height: 1.6;
+      margin-bottom: 20px;
+
+      code {
+        background: #f5f5f5;
+        padding: 2px 6px;
+        border-radius: 3px;
+        font-family: 'Courier New', monospace;
+        color: #d32f2f;
+        font-size: 14px;
+      }
+    }
+
+    .componentes-comunicacao {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+
+      @media (max-width: 768px) {
+        grid-template-columns: 1fr;
+      }
+
+      .componente-emissor,
+      .componente-receptor {
+        min-width: 0;
+      }
+    }
+  }
+
+  .info-adicional {
+    background: #e3f2fd;
+    padding: 25px;
+    border-radius: 8px;
+    border-left: 4px solid #2196f3;
+    margin-top: 40px;
+
+    h3 {
+      color: #1976d2;
+      margin-top: 0;
+      margin-bottom: 15px;
+    }
+
+    ul {
+      margin: 0;
+      padding-left: 20px;
+
+      li {
+        margin-bottom: 10px;
+        line-height: 1.6;
+        color: #555;
+
+        strong {
+          color: #1976d2;
+        }
+      }
+    }
+  }
+}
+

@@ -1,0 +1,53 @@
+<div class="notificacao-container">
+  <button 
+    class="btn-notificacao" 
+    (click)="toggleNotificacoes()"
+    [class.tem-notificacoes]="getNotificacoesNaoLidas() > 0"
+  >
+    <span class="icone">🔔</span>
+    <span *ngIf="getNotificacoesNaoLidas() > 0" class="badge">
+      {{ getNotificacoesNaoLidas() }}
+    </span>
+  </button>
+
+  <div class="dropdown-notificacoes" *ngIf="mostrarNotificacoes">
+    <div class="header-dropdown">
+      <h4>Notificações</h4>
+      <button class="btn-limpar" (click)="limparTodas()" *ngIf="notificacoes.length > 0">
+        Limpar
+      </button>
+    </div>
+
+    <div class="lista-notificacoes" *ngIf="notificacoes.length > 0; else semNotificacoes">
+      <div 
+        *ngFor="let notificacao of notificacoes" 
+        class="notificacao-item"
+        [class.nao-lida]="!notificacao.lida"
+        (click)="abrirPost(notificacao)"
+      >
+        <div class="notificacao-conteudo">
+          <div class="notificacao-titulo">
+            <strong>Novo post criado!</strong>
+            <button 
+              class="btn-remover" 
+              (click)="removerNotificacao(notificacao.id, $event)"
+              title="Remover"
+            >
+              ×
+            </button>
+          </div>
+          <p class="notificacao-texto">{{ notificacao.post.titulo }}</p>
+          <span class="notificacao-tempo">
+            {{ notificacao.timestamp | date:'HH:mm' }}
+          </span>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #semNotificacoes>
+      <div class="sem-notificacoes">
+        <p>Nenhuma notificação</p>
+      </div>
+    </ng-template>
+  </div>
+</div>
